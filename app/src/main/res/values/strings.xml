@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Recuperatorio</string>
+    <string name="ingrese_el_valor_para_convertir_a_dolar">Ingrese el valor para convertir a dolar</string>
+    <string name="ingrese_el_valor_para_convertir_a_euro">Ingrese el valor para convertir a euro</string>
+    <string name="euros_a_dolares">Euros a dolares</string>
+    <string name="dolares_a_euro">Dolares a Euro</string>
+    <string name="conversion">Conversion</string>
+    <string name="convertir">Convertir</string>
+    <string name="cambio_a">Cambio a...</string>
+</resources>
