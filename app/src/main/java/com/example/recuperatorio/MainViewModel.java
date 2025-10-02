@@ -1,79 +1,68 @@
 package com.example.recuperatorio;
 
-import android.widget.Toast;
-
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 public class MainViewModel extends ViewModel {
 
-
-
-   private MutableLiveData<Double> mutableResultado = new MutableLiveData<>(0.0);
-
    private boolean botonEuro = false;
-
    private boolean botonDolar = false;
 
+   private MutableLiveData<Boolean> mutableDolarAEuro;
+   private MutableLiveData<Boolean> mutableEuroADolar;
+   private MutableLiveData<Double> mutableResultado;
+   private MutableLiveData<String> mutableError;
 
 
-   private MutableLiveData<Boolean> mutableDesactivar = new MutableLiveData<>(false);
-   private MutableLiveData<Boolean> mutableActivar = new MutableLiveData<>(true);
-   MutableLiveData<Integer> mutableConversion = new MutableLiveData<Integer>();
 
+   public LiveData<Boolean> getMutableDolarAEuro() {
+      if (mutableDolarAEuro == null) {
+         mutableDolarAEuro = new MutableLiveData<>();
+      }
+      return mutableDolarAEuro;
+   }
 
-   public LiveData<Double> getmutableResultado(){
-      if(mutableResultado == null){
+   public LiveData<Boolean> getMutableEuroADolar() {
+      if (mutableEuroADolar == null) {
+         mutableEuroADolar = new MutableLiveData<>();
+      }
+      return mutableEuroADolar;
+   }
 
-         mutableResultado = new MutableLiveData<Double>();
+   public LiveData<Double> getMutableResultado() {
+      if (mutableResultado == null) {
+         mutableResultado = new MutableLiveData<>();
       }
       return mutableResultado;
    }
 
-   public LiveData<Boolean> getmutableDesactivar(){
-
-      if(mutableDesactivar == null){
-
-         mutableDesactivar = new MutableLiveData<Boolean>();
+   public LiveData<String> getMutableError() {
+      if (mutableError == null) {
+         mutableError = new MutableLiveData<>();
       }
-      return mutableDesactivar;
+      return mutableError;
    }
 
-   public LiveData<Integer> getMutableConversion() {
-      if(mutableConversion == null){
 
-         mutableConversion = new MutableLiveData<Integer>();
-
-      } return mutableConversion;
-   }
-
-   public LiveData<Boolean> getmutableActivar(){
-      if(mutableActivar == null){
-
-         mutableActivar = new MutableLiveData<Boolean>();
-      }
-      return mutableActivar;
-   }
-   public void cambiarConversion(boolean rbEuros) {
-      if(rbEuros == true){
-      mutableActivar.setValue(false);
-      mutableDesactivar.setValue(true);
-      }
-   }
    public void botonSeleccionado(int id){
 
-      if(id == R.id.rbEuros){
+      if (id == R.id.rbDolares) {
+         mutableDolarAEuro.setValue(true);
+         mutableEuroADolar.setValue(false);
+         botonDolar = true;
+         botonEuro = false;
+      } else {
+         mutableEuroADolar.setValue(true);
+         mutableDolarAEuro.setValue(false);
          botonEuro = true;
          botonDolar = false;
-      }else if(id == R.id.rbDolares){
-         botonEuro = false;
-         botonDolar = true;
       }
    }
 
 
-   public void convertir(String Euro, String Dolar){
+
+   public void convertir(String Dolar, String Euro){
       double EuroDouble = 0;
       double DolarDouble = 0;
 
@@ -92,7 +81,8 @@ public class MainViewModel extends ViewModel {
          DolarDouble = DolarDouble * 0.85;
          mutableResultado.setValue(DolarDouble);
 
-      }}
+      }
+      }
    }
 
 

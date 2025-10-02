@@ -2,9 +2,11 @@ package com.example.recuperatorio;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.RadioGroup;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -26,37 +28,41 @@ public class MainActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
 
-        binding.rbEuros.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                viewModel.cambiarConversion(true);
-                binding.etDolares.setEnabled(viewModel.getmutableActivar().getValue());
-                binding.rbDolares.setChecked(viewModel.getmutableActivar().getValue());
-                binding.etEuros.setEnabled(viewModel.getmutableDesactivar().getValue());
-                viewModel.botonSeleccionado(R.id.rbEuros);
-
-            }
-
-
+        viewModel.getMutableEuroADolar().observe(this, valor -> {
+            binding.etEuros.setEnabled(false);
+            binding.etDolares.setEnabled(true);
+            binding.etDolares.setText("");
+            binding.tvConversion.setText("");
         });
-        binding.rbDolares.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                viewModel.cambiarConversion(false);
-                binding.etEuros.setEnabled(viewModel.getmutableActivar().getValue());
-                binding.rbEuros.setChecked(viewModel.getmutableActivar().getValue());
-                binding.etDolares.setEnabled(viewModel.getmutableDesactivar().getValue());
-                viewModel.botonSeleccionado(R.id.rbDolares);
 
+        viewModel.getMutableDolarAEuro().observe(this, valor -> {
+            binding.etDolares.setEnabled(false);
+            binding.etEuros.setEnabled(true);
+            binding.etEuros.setText("");
+            binding.tvConversion.setText("");
+        });
+
+        viewModel.getMutableResultado().observe(this, resultado ->{
+                binding.tvConversion.setText(String.valueOf(resultado));
+            binding.tvError.setText("");
+        });
+
+        viewModel.getMutableError().observe(this, mensaje -> {
+            binding.tvError.setText(mensaje);
+        });
+
+        binding.rgOpciones.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(@NonNull RadioGroup group, int checkedId) {
+                viewModel.botonSeleccionado(checkedId);
             }
         });
-        binding.btConvertir.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                viewModel.convertir(binding.etEuros.getText().toString(),binding.etDolares.getText().toString());
-                binding.tvConversion.setText(viewModel.getmutableResultado().getValue().toString());
 
-            }
+        binding.btConvertir.setOnClickListener(v -> {
+            String ValorDolares = binding.etDolares.getText().toString();
+            String ValorEuros = binding.etEuros.getText().toString();
+
+            viewModel.convertir(ValorDolares, ValorEuros);
 
         });
 

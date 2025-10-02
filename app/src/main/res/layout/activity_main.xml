@@ -59,29 +59,28 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.295" />
 
-    <RadioButton
-        android:id="@+id/rbEuros"
+    <RadioGroup
+        android:id="@+id/rgOpciones"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/euros_a_dolares"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.136"
+        android:orientation="vertical"
+        android:layout_marginTop="8dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.431" />
+        app:layout_constraintTop_toBottomOf="@+id/etDolares">
 
-    <RadioButton
-        android:id="@+id/rbDolares"
-        android:layout_width="137dp"
-        android:layout_height="43dp"
-        android:text="@string/dolares_a_euro"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.133"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.528" />
+        <RadioButton
+            android:id="@+id/rbEuros"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Euro a Dolar" />
+
+        <RadioButton
+            android:id="@+id/rbDolares"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Dolar a Euro" />
+    </RadioGroup>
+
 
     <TextView
         android:id="@+id/tvConversion"
@@ -90,10 +89,10 @@
         android:hint="@string/conversion"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.285"
+        app:layout_constraintHorizontal_bias="0.261"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.82" />
+        app:layout_constraintVertical_bias="0.816" />
 
     <Button
         android:id="@+id/btConvertir"
@@ -117,4 +116,15 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.675" />
+
+    <TextView
+        android:id="@+id/tvError"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.863" />
 </androidx.constraintlayout.widget.ConstraintLayout>
